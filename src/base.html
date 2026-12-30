@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#190e21">
+<title>晚安百货 · 四层半</title><style>/*STYLE*/</style></head>
+<body class="loading">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none"><defs>
+<symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4.5 4 0 8m2.8-11q7 7 0 14"/></symbol>
+<symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="i-lamp" viewBox="0 0 24 24"><path d="M8.5 16.5C8.5 13 5 13 5 8.5a7 7 0 0 1 14 0c0 4.5-3.5 4.5-3.5 8zm.5 2.7h6M11 22h2M10 9l2 2 2-2m-2 2v5.5"/></symbol>
+<symbol id="i-photo" viewBox="0 0 24 24"><path d="M4.2 6.5H7L9 4h6l2 2.5h2.8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4.2a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="4.2"/><path d="M18.3 9h.5"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+<symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6.5 4.5a1 1 0 0 1 1.5-1l12 7.56a1 1 0 0 1 0 1.88L8 20.5a1 1 0 0 1-1.5-1z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="i-go" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M9 5l-5 5 5 5M4 10h11a5 5 0 1 1 0 10H9"/></symbol>
+<symbol id="i-walk" viewBox="0 0 24 24"><circle cx="14" cy="3.5" r="1.7"/><path d="m6 12 2-4 4.7-1.5 3.1 4.5 3 1M12 7l-1.5 6 4.6 3.5 1 5M10 14l-1.2 4-4.6 3"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18M6 9l-3 3 3 3m12-6 3 3-3 3M9 6l3-3 3 3m-6 12 3 3 3-3"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1c.9 7.7 2.9 9.8 10.8 11C14.9 13.1 13 15.2 12 23 11 15.2 9.1 13.1 1.2 12 9 10.9 11.1 8.7 12 1z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M2.5 5L9 3l6 3 6.5-2v15L15 21l-6-3-6.5 2zM9 3v15m6-12v15"/></symbol>
+<symbol id="i-bunny" viewBox="0 0 48 48"><path d="M15 21C8 9 10 3 13 3s7 7 8 16h6C27 11 31 3 35 3s4 9-2 18c14 7 11 22-9 22S1 28 15 21z" fill="currentColor" stroke="none"/><g stroke="none" fill="var(--rubine)"><ellipse cx="17" cy="30" rx="1.45" ry="1.96"/><ellipse cx="31" cy="30" rx="1.45" ry="1.96"/><circle cx="24" cy="33" r="1.26"/></g><path stroke="var(--rubine)" d="M20.5 34.1q1.3 3 3.5-.5 2.1 3.5 3.5.5"/></symbol>
+</defs></svg>
+<canvas id="gl" aria-label="晚安百货三维场景。拖动环视，点击设施探索，按 M 展开导览。"></canvas>
+<img id="mural" hidden src="$file(mural.png)" alt="">
+<div id="flat" hidden><img id="still" alt="晚安百货的四层半"><div><b>晚安百货</b><p id="fallbackReason">正在浏览静态画廊</p><button id="flip">下一张 <svg><use href="#i-go"/></svg></button></div></div>
+<div id="hud">
+ <header>
+  <button id="nav" title="楼层导览  M" aria-label="打开楼层导览" aria-haspopup="dialog"><span class="plate"><i>4</i><span>½</span><small>F</small></span><span class="locator"><b id="location">扶梯口</b><small>楼层导览 <svg><use href="#i-down"/></svg></small></span></button>
+  <div class="icons">
+   <button id="audio" title="开启环境声  V" aria-label="开启环境声" aria-pressed="false"><svg><use href="#i-muted"/></svg></button>
+   <button id="power" title="切换灯光  L" aria-label="切换灯光"><svg><use href="#i-lamp"/></svg></button>
+   <button id="photo" title="保存画面  P" aria-label="保存画面"><svg><use href="#i-photo"/></svg></button>
+   <button id="full" title="全屏  F" aria-label="全屏"><svg><use href="#i-expand"/></svg></button>
+  </div>
+ </header>
+ <div id="notice" role="status"></div>
+ <div id="floating"><svg><use href="#i-star"/></svg><span></span></div>
+ <div id="dot" hidden></div>
+ <div id="touch" hidden><div></div></div>
+ <footer>
+   <div class="side" id="guide"><svg><use href="#i-move"/></svg><span>拖动环视　点击设施</span></div>
+   <button class="side" id="back" title="回到扶梯口  Esc" hidden><svg><use href="#i-home"/></svg>回到扶梯口</button>
+   <div id="primary">
+    <button id="tour" class="stub"><svg><use href="#i-play"/></svg><b>跟随广播</b><i>88″</i></button>
+    <button id="action" class="stub" hidden><svg><use href="#i-star"/></svg><b>坐上木马</b></button>
+   </div>
+   <button class="side" id="walk" title="自由行走  W A S D"><svg><use href="#i-walk"/></svg><span>自由行走</span></button>
+ </footer>
+ <div id="controls" hidden>
+  <button id="media" aria-label="暂停放映"><svg><use href="#i-pause"/></svg></button>
+  <span id="time">0:00</span>
+  <input type="range" id="seek" aria-label="放映进度" min="0" max="88" value="0" step=".05">
+  <span>1:28</span>
+  <button id="stop" title="退出放映  Esc" aria-label="退出放映"><svg><use href="#i-close"/></svg></button>
+ </div>
+</div>
+<div id="caption" aria-live="polite"></div>
+<div id="shutter"></div>
+<dialog id="directory" aria-labelledby="heading">
+ <div class="frame">
+  <button class="x" data-close aria-label="关闭导览"><svg><use href="#i-close"/></svg></button>
+  <div class="seal"><svg><use href="#i-bunny"/></svg></div>
+  <h2 id="heading">晚 安 百 货</h2>
+  <div class="sub">四 层 半　·　游 园 导 览</div>
+  <div id="floors"></div>
+  <div class="bottom"><span id="bag">儿童乐园</span><button hidden id="restart">重新入梦</button><span>4 ½ F</span></div>
+  <p class="tips">拖动环视　滚轮变焦　WASD 行走<br>空格互动　H 隐藏界面　Esc 返回</p>
+  <p class="tips mobile">轻触设施探索　双指缩放　左下角摇杆行走</p>
+ </div>
+</dialog>
+<dialog id="receipt" aria-label="游园券">
+ <div class="frame">
+  <button class="x" data-close aria-label="收起游园券"><svg><use href="#i-close"/></svg></button>
+  <small>晚 安 百 货　✦　儿 童 乐 园</small>
+  <div class="inkart"></div>
+  <h2>旋 转 木 马</h2><div class="sub">双 人 券　·　凭 券 乘 坐</div>
+  <div class="perfs"></div>
+  <p>仅限一名小朋友及长大后的自己。</p>
+  <div class="serial">№　000001　　／　　4½ F</div>
+  <button class="redeem" id="redeem">一起坐木马 <svg><use href="#i-go"/></svg></button>
+ </div>
+</dialog>
+<div id="splash">
+ <div class="emblem"><svg><use href="#i-bunny"/></svg></div>
+ <h1>晚 安 百 货</h1>
+ <p>G O O D N I G H T　·　4 ½ F</p>
+ <div class="meter"></div>
+</div>
+<noscript>请打开 JavaScript 后，重新进入晚安百货。</noscript>
+<script>/*SOURCE*/</script>
+</body></html>

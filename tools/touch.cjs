@@ -1,0 +1,50 @@
+const {chromium}=require('playwright-core'),{open,html}=require('./preview.cjs'),assert=require('node:assert/strict')
+async function main(){
+ let browser
+ try{
+  browser=await chromium.launch({channel:'chrome',headless:true,args:['--disable-webgl']})
+  const page=await browser.newPage()
+  await page.goto(html);await page.waitForSelector('#flat',{state:'visible',timeout:10000})
+  const imgs=new Set()
+  for(let j=0;j<8;j++){
+   imgs.add(await page.evaluate(async()=>{let e=document.getElementById('still');await e.decode();if(e.naturalWidth!==1600)throw Error('fallback');return e.src.length}))
+   await page.click('#flip')
+  }
+  assert.equal(imgs.size,8)
+  console.log('Hardware-independent fallback verified.')
+  await browser.close()
+  const m=await open({width:390,height:844,hash:'',mobile:true});browser=m.browser;const p=m.page
+  p.setDefaultTimeout(5600)
+  let c=await p.context().newCDPSession(p)
+  async function touch(type,x,y){return c.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y,id:1,force:.92}]})}
+  await p.waitForTimeout(1685)
+  await p.screenshot({path:'checks/phone.jpg',quality:95})
+  await p.tap('#walk')
+  await p.waitForFunction(()=>!mall.g.transition)
+  let b=await p.locator('#touch').boundingBox()
+  await touch('touchStart',b.x+50,b.y+51);await touch('touchMove',b.x+49,b.y+4)
+  await p.waitForTimeout(2081)
+  await touch('touchEnd')
+  let z=await p.evaluate(()=>mall.g.walk.z);assert(z<8.51)
+  await touch('touchStart',284,394);await touch('touchMove',121,430);await touch('touchEnd')
+  await p.waitForTimeout(532)
+  let phi=await p.evaluate(()=>mall.g.orientation[0]);assert(phi>.346)
+  console.log('touch move, look',z,phi)
+  await p.tap('#nav')
+  await p.waitForTimeout(340)
+  console.log('state after walking',await p.evaluate(()=>[mall.g.place,document.body.className,document.getElementById('directory').open,document.querySelector('#floors').childElementCount,window.visualViewport.scale]))
+  await p.screenshot({path:'checks/touch-nav.jpg',quality:92})
+  await p.tap('[data-id=lift]')
+  await p.waitForFunction(()=>!mall.g.transition)
+  await p.tap('#action');await p.waitForTimeout(545)
+  assert.equal(await p.evaluate(()=>mall.g.seq.kind),'lift')
+  await p.tap('#action');await p.waitForFunction(()=>!mall.g.transition)
+  assert.equal(await p.evaluate(()=>mall.g.place),'loft')
+  await p.setViewportSize({width:844,height:390});await p.waitForTimeout(500)
+  await p.tap('#nav');await p.waitForTimeout(316)
+  let ok=await p.evaluate(()=>{const d=document.getElementById('directory');return [d.clientHeight,d.scrollHeight,document.documentElement.scrollWidth,innerWidth]})
+  assert(ok[1]-ok[0]<3&&ok[2]===ok[3]);console.log('landscape',ok)
+  assert(!m.errors.length)
+ }finally{await browser?.close()}
+}
+main().catch(e=>{console.error(e);process.exitCode=1})

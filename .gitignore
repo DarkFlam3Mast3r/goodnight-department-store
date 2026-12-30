@@ -1,0 +1,11 @@
+node_modules/
+checks/
+dist/
+剧照/
+shots.json
+*.mp4
+*.zip
+.env
+.env.*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,21 @@
+{
+  "name": "goodnight-department-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "晚安百货 · 四层半，一座闭店后的三维儿童乐园",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node tools/check.cjs && node tools/touch.cjs",
+    "preview": "node tools/preview.cjs",
+    "film": "node tools/film.cjs feature 1920 1080 30 88 1.33333333",
+    "stills": "node tools/stills.cjs desktop && node tools/stills.cjs phone"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "playwright-core": "1.55.0"
+  }
+}
